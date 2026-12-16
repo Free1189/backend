@@ -5,7 +5,7 @@ import (
 	"fmt" // fmt.Sprintf: monta um texto encaixando variáveis nos %s
 	"github.com/Free1189/backend/schemas" // nossas structs (ex.: Opening), que viram tabelas
 	"gorm.io/driver/postgres"             // driver: ensina o GORM a falar com o Postgres
-	"gorm.io/gorm"                        // o ORM: traduz structs Go <-> tabelas SQL
+	"gorm.io/gorm"                    // o ORM: traduz structs Go <-> tabelas SQL
 )
 
 // InitializeSQL conecta no Postgres, cria/atualiza as tabelas e devolve a conexão.

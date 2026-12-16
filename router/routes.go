@@ -6,10 +6,11 @@ import (
 )
 
 func initializeRoutes(router *gin.Engine) {
+	handler.InitializeHandler()
 	v1 := router.Group("/api/v1")
 	{
 		//show opening
-		v1.GET("/openings", handler.ShowOpeningHadler)
+		v1.GET("/opening", handler.ShowOpeningHadler)
 		v1.POST("/openings", handler.CreateOpeningHadler)
 		v1.DELETE("/openings",handler.DeleteOpeningHadler)
 		v1.PUT("/openings", handler.UpdateOpeningHadler)

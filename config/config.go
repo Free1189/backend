@@ -23,7 +23,7 @@ func Init() error{
 	return nil
 }
 
-func GetPostreSQL() *gorm.DB{
+func GetPostgreSQL() *gorm.DB{
 	return db
 }
 
