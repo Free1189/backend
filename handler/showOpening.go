@@ -7,6 +7,6 @@ import (
 )
 func ShowOpeningHadler(c *gin.Context) {
 	c.JSON(	http.StatusOK, gin.H{
-		"msg":"GET Openings",
+		"msg":"GET Opening",
 	})
 }

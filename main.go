@@ -12,7 +12,7 @@ var (
 )
 
 func main() {
-	logger = *config.GetLogger("main")
+	logger = *config.NewLogger("main")
 
 	err := config.Init()
 	if err != nil {

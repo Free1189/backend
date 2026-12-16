@@ -1,7 +1,7 @@
 package config
 
 import (
-	
+	"fmt"
 
 	"gorm.io/gorm"
 )
@@ -12,8 +12,19 @@ var (
 )
 
 func Init() error{
+	var err error 
+	db, err = InitializeSQL()
+	if err != nil {
+		return fmt.Errorf("Error initialize database: %s", err)
+
+	}																							
+	
 
 	return nil
+}
+
+func GetPostreSQL() *gorm.DB{
+	return db
 }
 
 func GetLogger(p string) *Logger {
