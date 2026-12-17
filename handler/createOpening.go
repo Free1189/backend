@@ -8,7 +8,19 @@ import (
 
 
 func CreateOpeningHadler(c *gin.Context) {
-	c.JSON(	http.StatusOK, gin.H{
-		"msg":"POST Openings",
-	})	
+	request := CreateOpeningRequest{}
+	
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"err": "invalid:JSON"})
+		return 
+
+	}
+	if err := request.Validate(); err != nil {
+		logger.Errf("validation error : %v", err)
+		c.JSON(http.StatusBadRequest, gin.H{"err":err.Error()})
+		return 
+	}
+
+	c.JSON(http.StatusCreated, request)
+	
 }

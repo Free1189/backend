@@ -14,3 +14,4 @@ func InitializeHandler() {
 	logger = config.GetLogger("handler")
 	db = config.GetPostgreSQL()
 }
+
