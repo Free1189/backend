@@ -37,3 +37,4 @@ func (r *CreateOpeningRequest) Validate() error {
 	return nil 
 
 }
+
