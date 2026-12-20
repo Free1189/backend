@@ -10,7 +10,7 @@ import (
 func UpdateOpeningHadler(c *gin.Context) {
 	id := c.Query("id")
 	if id == "" {
-		c.JSON(http.StatusNotFound, gin.H{
+		c.JSON(http.StatusBadRequest, gin.H{
 			"message":"id is required"})
 			return
 	}
@@ -24,7 +24,7 @@ func UpdateOpeningHadler(c *gin.Context) {
 	request := UpdateOpeningRequest{}
 	if err := c.ShouldBindJSON(&request); err != nil {
 		logger.Errf("err: %v", err)
-		c.JSON(http.StatusInternalServerError, gin.H{
+		c.JSON(http.StatusBadRequest, gin.H{
 			"message": "invalid update",
 		})
 		return
@@ -42,7 +42,7 @@ func UpdateOpeningHadler(c *gin.Context) {
 	if request.Company != "" {
 		opening.Company = request.Company
 	}
-	if request.Location == ""{
+	if request.Location != ""{
 		opening.Location = request.Location
 	}
 	if request.Remote != nil {
@@ -51,7 +51,7 @@ func UpdateOpeningHadler(c *gin.Context) {
 	if request.Link != "" {
 		opening.Link = request.Link 
 	}
-	if request.Salary <= 0 {
+	if request.Salary > 0 {
 		opening.Salary = request.Salary
 	}
 
